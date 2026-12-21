@@ -41,7 +41,35 @@ test_patterns = [
   "**/spec_*.*",
 ]
 
+# Assertions are test expectations, not production input validation.
+[[triage]]
+match.rules = ["bandit:B101"]
+match.file_patterns = ["src/tosa_adapter_model_explorer/tests/**"]
+set.ignored = true
+
+# This CLI smoke test launches a fixed argument list without a shell or user input.
+[[triage]]
+match.rules = ["bandit:B404", "bandit:B603"]
+match.file_patterns = ["src/tosa_adapter_model_explorer/tests/test_model_explorer_cli.py"]
+set.ignored = true
+
 [smells]
+mode = "comment"
+
+[[plugin]]
+name = "gitleaks"
+mode = "block"
+
+[[plugin]]
+name = "bandit"
+mode = "comment"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "monitor"
+
+[[plugin]]
+name = "zizmor"
 mode = "comment"
 
 [[source]]
