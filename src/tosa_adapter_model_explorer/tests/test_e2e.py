@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2025-2026 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License v2.0
@@ -31,8 +31,8 @@ def test_e2e(case_dir):
     input_tosa = os.path.join(case_dir, "input.tosa")
 
     model_explorer_version = Version(version("ai-edge-model-explorer"))
-    if model_explorer_version >= Version("0.1.33"):
-        # Model Explorer v0.1.33 adds a "graphSorting" section to the JSON,
+    if model_explorer_version >= Version("0.1.30"):
+        # Model Explorer v0.1.30 adds a "graphSorting" section to the JSON,
         # requiring a slightly different expected result for newer versions.
         expected_filename = "expected_with_graph_sorting.json"
     else:
